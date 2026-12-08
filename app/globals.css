@@ -1,0 +1,217 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   THE WOK — DESIGN SYSTEM TOKENS
+   Source: /docs/reference-analysis/DESIGN_SPECIFICATION.md
+   Sampled directly from desktop PNG references + video frame analysis.
+   ========================================================================== */
+
+:root {
+  /* ---- Brand & Accent Palette ---- */
+  --color-crimson: #b5133c;
+  --color-crimson-hover: #9a0f32;
+  --color-crimson-nav: rgba(158, 33, 43, 0.88);
+  --color-crimson-nav-solid: #a02a25;
+  --color-maroon-deep: #5c1222;
+  --color-espresso-dark: #230b08;
+  --color-espresso-deepest: #1a0807;
+  --color-leather-cover: #2b140c;
+
+  --color-sun-yellow: #f6b800;
+  --color-sun-yellow-cta: #f4bc19;
+  --color-sun-yellow-bright: #fed34f;
+  --color-vermilion: #e8401c;
+  --color-vermilion-halo: #e85a14;
+
+  /* ---- Warm Surfaces & Neutrals ---- */
+  --color-page-bg: #ffffff;
+  --color-cream-linen: #e5d8c5;
+  --color-cream-linen-deep: #c7b299;
+  --color-parchment: #f3ecdc;
+  --color-parchment-shade: #e4ccc1;
+  --color-ticket-paper: #fdf7ee;
+  --color-ticket-total-band: #f7e7db;
+  --color-wood-rim: #5b331b;
+  --color-pill-open-bg: #6f5b47;
+  --color-border-subtle: rgba(42, 32, 29, 0.12);
+  --color-border-dark: rgba(255, 255, 255, 0.16);
+
+  /* ---- Text Colors ---- */
+  --color-ink-dark: #1c1614;
+  --color-ink-body: #2a201d;
+  --color-ink-muted: #6e635e;
+  --color-ink-on-dark: #ffffff;
+  --color-ink-on-dark-muted: rgba(255, 245, 236, 0.78);
+
+  /* ---- Semantic & Dietary ---- */
+  --color-save-green: #1b7a43;
+  --color-save-green-bg: #eaf7ef;
+  --color-veg-green: #1e8e3e;
+  --color-nonveg-red: #b83b1d;
+
+  /* ---- Hero Per-Dish Accent Themes (Default + 8 Signature Dishes) ---- */
+  --dish-xlb-bg-inner: #82132d;
+  --dish-xlb-bg-outer: #3a0612;
+  --dish-xlb-halo: #e8401c;
+
+  --dish-wontons-bg-inner: #7d221c;
+  --dish-wontons-bg-outer: #340b09;
+  --dish-wontons-halo: #e8401c;
+
+  --dish-kungpao-bg-inner: #79391a;
+  --dish-kungpao-bg-outer: #3a1508;
+  --dish-kungpao-halo: #e85a14;
+
+  --dish-greens-bg-inner: #36451e;
+  --dish-greens-bg-outer: #161f0b;
+  --dish-greens-halo: #88a832;
+
+  --dish-duck-bg-inner: #6e2618;
+  --dish-duck-bg-outer: #2b0d07;
+  --dish-duck-halo: #d95d24;
+
+  --dish-dandan-bg-inner: #782716;
+  --dish-dandan-bg-outer: #310d06;
+  --dish-dandan-halo: #e8521a;
+
+  --dish-friedrice-bg-inner: #6c4318;
+  --dish-friedrice-bg-outer: #2c1907;
+  --dish-friedrice-halo: #e89b1c;
+
+  --dish-mango-bg-inner: #7b4a12;
+  --dish-mango-bg-outer: #351d05;
+  --dish-mango-halo: #f6b800;
+
+  /* ---- Typography Families ---- */
+  --font-display-expanded: var(--font-archivo), "Archivo", system-ui, sans-serif;
+  --font-display-condensed: var(--font-anton), "Anton", Impact, sans-serif;
+  --font-body: var(--font-inter), "Inter", system-ui, -apple-system, sans-serif;
+  --font-cjk: "Noto Serif SC", "Songti SC", "STSong", "PingFang SC", serif;
+
+  /* ---- Responsive Typography Scale ---- */
+  --text-hero-title: clamp(2.75rem, 6.8vw, 7rem);
+  --text-section-condensed: clamp(2.5rem, 5.2vw, 4.875rem);
+  --text-section-expanded: clamp(1.75rem, 4.1vw, 3.75rem);
+  --text-card-title: clamp(1.25rem, 1.8vw, 1.75rem);
+  --text-price-lg: clamp(1.5rem, 2.2vw, 2.125rem);
+  --text-body-lg: clamp(0.95rem, 1.05vw, 1.0625rem);
+  --text-body: 0.9375rem;
+  --text-body-sm: 0.8125rem;
+  --text-micro: 0.6875rem;
+
+  /* ---- Spacing Scale ---- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-section-y: clamp(3rem, 6vw, 5.5rem);
+  --space-gutter-x: clamp(1rem, 3vw, 3rem);
+
+  /* ---- Layout Constraints & Breakpoints ---- */
+  --container-max: 1440px;
+  --container-reading: 1180px;
+  --nav-height-desktop: 56px;
+  --nav-height-mobile: 52px;
+  --ticker-height: 30px;
+
+  /* Breakpoint reference constants (used in media queries & JS helpers):
+     small-mobile: 320px | mobile: 390px | tablet: 768px | desktop: 1280px | wide: 1600px | fullhd: 1920px */
+
+  /* ---- Safe-Area Insets ---- */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+
+  /* ---- Border Radii ---- */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --radius-2xl: 28px;
+  --radius-pill: 9999px;
+
+  /* ---- Shadows ---- */
+  --shadow-nav: 0 10px 30px rgba(26, 8, 7, 0.28), inset 0 1px 0 rgba(254, 211, 79, 0.35);
+  --shadow-card: 0 12px 32px rgba(28, 22, 20, 0.1);
+  --shadow-card-lift: 0 22px 44px rgba(28, 22, 20, 0.22);
+  --shadow-ticket: 0 18px 40px rgba(28, 22, 20, 0.16);
+  --shadow-plate: 0 10px 24px rgba(35, 11, 8, 0.26);
+
+  /* ---- Z-Index Layers ---- */
+  --z-base: 1;
+  --z-elevated: 10;
+  --z-sticky: 20;
+  --z-overlay: 40;
+  --z-nav: 60;
+  --z-ticker: 70;
+  --z-modal: 80;
+  --z-loader: 100;
+
+  /* ---- Motion Durations & Easing Curves ---- */
+  --duration-fast: 160ms;
+  --duration-base: 280ms;
+  --duration-smooth: 520ms;
+  --duration-table: 650ms;
+  --duration-theme: 700ms;
+
+  --ease-standard: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+  --ease-bounce-drop: cubic-bezier(0.34, 1.45, 0.64, 1);
+}
+
+/* ---- Base Document Rules ---- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--color-page-bg);
+  color: var(--color-ink-body);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--color-page-bg);
+  color: var(--color-ink-body);
+  overflow-x: clip;
+}
+
+/* ---- Typography Utility Classes (Expanded vs Condensed) ---- */
+.type-expanded {
+  font-family: var(--font-display-expanded);
+  font-weight: 900;
+  font-stretch: 125%;
+  font-variation-settings: "wdth" 125, "wght" 900;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  line-height: 1;
+}
+
+.type-condensed {
+  font-family: var(--font-display-condensed);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.92;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

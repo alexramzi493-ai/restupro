@@ -1,0 +1,6 @@
+{
+  "name": "The Wok — Chinese Kitchen & Cocktail Bar",
+  "description": "Interactive editorial website for The Wok — Chinese Kitchen by the Sea.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

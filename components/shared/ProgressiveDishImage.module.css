@@ -1,0 +1,51 @@
+.frame {
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  background: transparent;
+  overflow: visible;
+}
+
+.img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: transparent;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+.fallback {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(91, 51, 27, 0.35);
+  background: radial-gradient(
+    circle at 32% 32%,
+    rgba(253, 247, 238, 0.92),
+    rgba(229, 216, 197, 0.85)
+  );
+  color: var(--color-wood-rim);
+  text-align: center;
+  padding: var(--space-3);
+}
+
+.fallbackLabel {
+  font-family: var(--font-display-condensed);
+  font-size: var(--text-body-sm);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+
+.fallbackSub {
+  font-size: 0.65rem;
+  opacity: 0.75;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
